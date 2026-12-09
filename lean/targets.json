@@ -24,6 +24,30 @@
           "value": "该猜想考察信道保持密度算符的对易性这一条件，是否足以保证非对易态对的零阶相对量子性在信道作用下单调不增。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimensions zero and one give vacuous implications. Singular outputs share a support because the inputs are positive definite and N is positive. The logarithm comparison on that support is independent of its extension through the common kernel.",
+        "correspondence": {
+          "conclusion": "The first conjunct bounds output Q above by input Q. The second conjunct bounds that same output Q below by zero, matching both comparisons in Eq. (201).",
+          "correspondence": "Orthonormal coordinates identify B(H) with square complex matrices. The definitions of Q, amplification and support then match the source formula, tensor amplification and support comparison.",
+          "definitions": "Equation (4) defines density operators, Eq. (30) defines regularization, and Eqs. (32), (193) and (196) determine Q. Definition 4 specifies which CPTP channels preserve commuting pairs.",
+          "hypotheses": "The target has two density premises, a nonzero commutator, one common 0<ε<1, a same-space CPTP CoP channel and the output support inclusion in the source direction.",
+          "reviewer": "site-review-KP1ezv-SY_j1Y6Wp_2sY3mxEuGR8HzEGVms-v0zhErQ",
+          "scope": "The source review covers Conjecture 15 in full. The arbitrary-CPTP question for the positive-order Cu-Q relative Rényi functional is a separate problem in the abstract, §I and §VIII.C.",
+          "source_statement": "Conjecture 15, Eq. (201), is in §VIII.A, PDF p. 18 of arXiv:2606.31205v1. Definition 4 and the preceding support paragraph specify its channel and domain."
+        },
+        "dependencies": "The source comparison uses matrix positivity, the tensor product map, the spectral logarithm, the matrix exponential and the output range. The separately reviewed proof imports the pinned TrureTuring counterexample.",
+        "domains": "Finite-dimensional complex Hilbert spaces are represented in orthonormal bases by Fin d matrices. The regularization uses any real ε strictly between zero and one and applies a complex-linear endomorphism.",
+        "evidence": {
+          "audit_sha256": "e9f98a134550eead638fb421d5b150d83640370d8fec5588343890c10b3d5d75",
+          "owner_pull_request": 1,
+          "proposal_sha256": "42cade4ddd310b760d899a5c53857d36d8ffb6fb9be40a03cec8bf2935d364c8"
+        },
+        "nonvacuity": "Two noncommuting qubit projectors, ε=1/2 and the identity channel satisfy all hypotheses. The later four-Kraus witness also satisfies them and fails the monotonicity inequality.",
+        "preparer": "site-publication-a3e658947db5761ddcae64ff5cf9adb4b9e52ec3",
+        "reviewer": "site-review-KP1ezv-SY_j1Y6Wp_2sY3mxEuGR8HzEGVms-v0zhErQ",
+        "source_sha256": "6835915a6323ee7f4a62c24f9bd385aee2938a601cb9bb2b6c1ae4300e5e3597",
+        "target_digest": "ded6e16c51b1c2682ad04d4e466027fbe2343e11297e2b79ed222289f2d4b57a"
+      },
       "source": {
         "authors": [
           "Atirat Meunson",
@@ -35,7 +59,7 @@
         "revision": "a3e658947db5761ddcae64ff5cf9adb4b9e52ec3",
         "sha256": "6835915a6323ee7f4a62c24f9bd385aee2938a601cb9bb2b6c1ae4300e5e3597"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ded6e16c51b1c2682ad04d4e466027fbe2343e11297e2b79ed222289f2d4b57a"
     }
   }
