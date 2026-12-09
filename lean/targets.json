@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-104428-F1D2-MeunsonDeesuwanCoPRelativeQuantumnessConjecture15",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal H$ be any finite-dimensional complex Hilbert space. Take density operators $\\rho,\\sigma$ on $\\mathcal H$ with $\\rho\\sigma\\ne\\sigma\\rho$, and take any $\\varepsilon\\in(0,1)$. Let $\\mathcal N\\colon\\mathcal B(\\mathcal H)\\to\\mathcal B(\\mathcal H)$ be a commutativity-preserving, completely positive, trace-preserving channel. Suppose\n$$\n\\operatorname{supp}\\bigl(\\mathcal N(\\rho_\\varepsilon)\\bigr)\n\\subseteq \\operatorname{supp}\\bigl(\\mathcal N(\\sigma_\\varepsilon)\\bigr).\n$$\nDoes the following chain of inequalities hold for every such choice?\n\n$$\nQ(\\rho_\\varepsilon\\Vert\\sigma_\\varepsilon)\n\\;\\ge\\;Q\\bigl(\\mathcal N(\\rho_\\varepsilon)\\Vert\\mathcal N(\\sigma_\\varepsilon)\\bigr)\n\\;\\ge\\;0.\n$$",
+          "title": "Meunson–Deesuwan Conjecture 15 on quantum data processing for relative quantumness under commutativity-preserving channels",
+          "value": "The conjecture asks whether preserving commutativity of density operators suffices for the order-zero relative quantumness of a noncommuting pair to contract under the channel."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal H$ 为任意有限维复希尔伯特空间。取其上的密度算符 $\\rho,\\sigma$，满足 $\\rho\\sigma\\ne\\sigma\\rho$，并任取 $\\varepsilon\\in(0,1)$。设 $\\mathcal N\\colon\\mathcal B(\\mathcal H)\\to\\mathcal B(\\mathcal H)$ 为保持对易性的完全正保迹量子信道。若\n$$\n\\operatorname{supp}\\bigl(\\mathcal N(\\rho_\\varepsilon)\\bigr)\n\\subseteq \\operatorname{supp}\\bigl(\\mathcal N(\\sigma_\\varepsilon)\\bigr),\n$$\n则以下两个不等式是否对每种这样的选择都成立？\n\n$$\nQ(\\rho_\\varepsilon\\Vert\\sigma_\\varepsilon)\n\\;\\ge\\;Q\\bigl(\\mathcal N(\\rho_\\varepsilon)\\Vert\\mathcal N(\\sigma_\\varepsilon)\\bigr)\n\\;\\ge\\;0.\n$$",
+          "title": "Meunson–Deesuwan 猜想 15：保持对易性的信道下相对量子性的量子数据处理不等式",
+          "value": "该猜想考察信道保持密度算符的对易性这一条件，是否足以保证非对易态对的零阶相对量子性在信道作用下单调不增。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Atirat Meunson",
+          "Tanapat Deesuwan"
+        ],
+        "locator": "§VIII.A, Conjecture 15, Eq. (201), PDF p. 18. Definition 4 and the paragraph preceding the conjecture specify the channel and output support condition. PDF 第 18 页第 VIII.A 节猜想 15，式（201）。同页定义 4 给出信道条件，猜想前一段说明输出支撑条件。",
+        "path": "README.md",
+        "prior_credit": "Atirat Meunson and Tanapat Deesuwan posed Conjecture 15 and reported numerical tests in §VIII.B. TrureTuring (The Omega Institute) refuted the conjecture with a qubit channel that strictly increases relative quantumness.",
+        "revision": "a3e658947db5761ddcae64ff5cf9adb4b9e52ec3",
+        "sha256": "6835915a6323ee7f4a62c24f9bd385aee2938a601cb9bb2b6c1ae4300e5e3597"
+      },
+      "state": "preparing",
+      "target_digest": "ded6e16c51b1c2682ad04d4e466027fbe2343e11297e2b79ed222289f2d4b57a"
+    }
+  }
 }
