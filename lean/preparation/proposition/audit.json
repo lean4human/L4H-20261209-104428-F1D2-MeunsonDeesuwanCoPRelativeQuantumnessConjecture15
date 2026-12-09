@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In dimension zero the trace is zero, so the trace-one premise cannot hold. At dimension one all matrices commute, so no pair meets the noncommutativity premise.",
+      "clause": "density-operators-and-dimension",
+      "conclusion": "The two density premises admit arbitrary finite-dimensional input states, including rank-deficient ones. The regularization is applied later to each state.",
+      "definitions": "The matrix type uses Fin d for rows and columns. IsDensity conjoins positive semidefiniteness and complex trace equal to one, exactly the state space in §II, Eqs. (2) and (4), PDF p. 2.",
+      "dependencies": "Mathlib supplies matrix multiplication, positivity and trace. Unitary change of orthonormal basis preserves them, the matrix functions, and the ranges involved in the conclusion.",
+      "hypotheses": "Both input operators must satisfy IsDensity separately. The distinct noncommutativity premise in the target further restricts these pairs as in the opening of Conjecture 15.",
+      "nonvacuity": "In dimension two the rank-one projectors onto (1,0) and (1,1)/√2 are density matrices whose products in the two orders differ.",
+      "quantifiers": "The outer binder runs over every natural dimension d, and then all ordered pairs of complex square matrices of that size. Choosing an orthonormal basis represents each finite-dimensional complex Hilbert space.",
+      "scope_and_credit": "Atirat Meunson and Tanapat Deesuwan define the state domain in §II, Eq. (4), and use it for their Conjecture 15 on PDF p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Commuting pairs fail the nonzero commutator premise, including all pairs in dimension one. The strict bounds exclude both endpoints of the ε interval.",
+      "clause": "input-hypotheses",
+      "conclusion": "These premises select the source’s noncommuting input domain, with the subsequent comparison applying separately to each admissible choice of ε.",
+      "definitions": "For matrices, the commutator is ρσ−σρ, so the stated inequality of the products is equivalent to the nonzero commutator in the paper.",
+      "dependencies": "As on PDF p. 17, expanding the regularized products gives commutator (1−ε)²[ρ,σ]. The coefficient is strictly positive, so regularization preserves noncommutativity.",
+      "hypotheses": "The two trace-one PSD premises, noncommutativity of the original pair and the strict real bounds on ε all occur before the channel premises.",
+      "nonvacuity": "The two density matrices given by the projectors onto (1,0) and (1,1)/√2 fail to commute and can be paired with ε=1/2.",
+      "quantifiers": "Once d is fixed, ρ and σ range over every ordered pair and ε over all real values satisfying the displayed premises, as in Conjecture 15 and Eq. (30).",
+      "scope_and_credit": "The authors specify the input pair and noncommutation in their Conjecture 15 on PDF p. 18 and define the ε interval in Eq. (30) on PDF p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict bounds exclude ε=0 and ε=1. The trace-one input assumptions force d≥1, so the d in the scalar denominator is positive in every admissible instance.",
+      "clause": "regularization",
+      "conclusion": "Each regularized state has trace one and is bounded below by (ε/d)I. The regularized commutator is (1−ε)² times the original commutator.",
+      "definitions": "The definition reg at Target.lean lines 15–17 implements (1−ε)A+(ε/d)I, with real scalar multiplication and d the matrix dimension, exactly Eq. (30).",
+      "dependencies": "The estimate in Eq. (31) comes from the positive semidefinite state term and a positive scalar multiple of the identity. Matrix identity terms cancel in the commutator.",
+      "hypotheses": "The premise ρ * σ ≠ σ * ρ is the nonzero commutator of the original states. The same ε is used in both regularizations before applying the channel.",
+      "nonvacuity": "The two noncommuting qubit projectors satisfy the hypotheses at ε=1/2. Their regularizations have eigenvalues 3/4 and 1/4 and still fail to commute.",
+      "quantifiers": "For every ordered pair, the target quantifies over all real ε, and the hypotheses 0 < ε and ε < 1 select the same interval for each state.",
+      "scope_and_credit": "The regularization is Meunson and Deesuwan’s Eq. (30), PDF p. 6. The noncommutativity premise and its use in Conjecture 15 appear on PDF pp. 17–18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the product system has only the zero matrix, so that instance is automatic. Positive k range over every nonzero finite ancillary Hilbert-space dimension.",
+      "clause": "complete-positivity-and-trace",
+      "conclusion": "The product-system positivity and trace conditions express a CPTP map in Definition 4. Taking k=1 gives ordinary positivity, so channel outputs of density matrices remain density matrices.",
+      "definitions": "The stdBasis tensor product and the index change from ((i,j),(a,b)) to ((i,a),(j,b)) realize the linear map N⊗id on elementary matrix tensors and hence on their span.",
+      "dependencies": "Matrix.stdBasis, TensorProduct.map, Matrix.reindex and Matrix.toLin give the tensor-product linear map in the usual row and column order. Matrix PosSemidef is then applied to the resulting matrix.",
+      "hypotheses": "IsCPTP requires positivity of every amplification and trace equality on every input matrix. The channel takes matrices on the given Hilbert space back to the same matrix space.",
+      "nonvacuity": "The identity channel has identity amplification at every k and preserves every trace. The later qubit witness also meets complete positivity, through a four-operator Kraus representation.",
+      "quantifiers": "The target quantifies over every complex-linear map on M_d and checks every natural ancillary dimension k and every positive semidefinite input on the product system.",
+      "scope_and_credit": "The paper’s Definition 4 on PDF p. 18 specifies a CPTP self-channel. Its standard complete positivity condition is represented by the finite-dimensional matrix amplifications.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical density matrices are included and always have identical images. The test includes commuting singular density matrices as well as commuting invertible ones.",
+      "clause": "commutativity-preservation",
+      "conclusion": "The output commutativity hypothesis is built into N through IsCoP. This leaves the noncommuting test pair in Conjecture 15 free to have commuting or noncommuting images.",
+      "definitions": "For density matrices the equality A * B = B * A says the input commutator vanishes. The conclusion uses the same product equality on the two images.",
+      "dependencies": "The definition applies ordinary matrix multiplication to complex-linear channel outputs. It uses the same positive semidefinite and trace-one density predicate throughout.",
+      "hypotheses": "Both A and B must be density operators and must commute before the output equality is required, exactly the three premises in Definition 4.",
+      "nonvacuity": "The identity and the channel that sends every input A to Tr(A) times one fixed density matrix preserve commutativity. They also satisfy the stated CPTP conditions.",
+      "quantifiers": "For each fixed N, IsCoP ranges over every pair A and B in the same matrix space. These quantified inputs are independent of the pair used in the conjecture.",
+      "scope_and_credit": "Meunson and Deesuwan recall the CoP channel condition as Definition 4 on PDF p. 18, citing Yu et al. and Guo et al. in the preceding paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Full-rank images have whole-space support. When N(I) is singular, both images are positive definite on their common range and vanish on its orthogonal complement.",
+      "clause": "output-support",
+      "conclusion": "For admissible regularized inputs A and B there exist positive bounds aI≤A≤bI and cI≤B≤eI. Applying the positive N shows each image has the kernel of N(I), so the included supports coincide.",
+      "definitions": "For a positive semidefinite matrix, support is its range as a linear operator. Matrix.toLin′ gives that operator and LinearMap.range gives the corresponding submodule.",
+      "dependencies": "A positive map preserves the Löwner inequalities by linearity and positivity. For positive semidefinite operators the range is the orthogonal complement of the kernel.",
+      "hypotheses": "The Lean submodule order places the first state’s image range inside the second state’s image range, as required just before and within Conjecture 15.",
+      "nonvacuity": "The identity channel gives full-rank images. The channel A↦Tr(A)P for a rank-one projector P gives both images equal to P, exhibiting admissible singular outputs.",
+      "quantifiers": "Support inclusion is required for the outputs of the particular density pair, ε and channel quantified in the conjecture. The images are taken after regularization.",
+      "scope_and_credit": "The output support wording is present both in the paragraph preceding Conjecture 15 and in the conjecture itself on PDF p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "CFC.log applies Real.log to the finite real spectrum, where Real.log 0=0. On the common kernel the exponential therefore acts as the identity and A makes that block contribute zero to the trace.",
+      "clause": "zero-order-relative-quantumness",
+      "conclusion": "The outer and prefactor signs cancel and the scalar −1 reverses the logarithm difference. Taking the real part of the trace leaves the real trace in Eq. (196).",
+      "definitions": "Setting α=0 in Eq. (32) gives S₀^Q=−ln Tr[A exp(ln B−ln A)]. Negating it as in Eq. (193) gives the frozen Q, with the trace weighted by A on the left.",
+      "dependencies": "The correct L2 operator norm is scoped for matrices. The Hermitian logarithm from spectral functional calculus and the normed-algebra exponential give the two matrix functions in Eq. (196).",
+      "hypotheses": "A and B are positive definite on their common support. Their logarithms are Hermitian there and exp(ln B−ln A) is positive definite, giving a real strictly positive weighted trace.",
+      "nonvacuity": "For A=B the difference of logarithms is zero and the trace is one, so Q=0. A noncommuting positive definite pair gives Q>0 by the strict Golden–Thompson comparison of Theorem 14.",
+      "quantifiers": "The same Q is used for each of the ordered pairs of regularized inputs and of channel outputs. Both members of each pair act on the same finite space.",
+      "scope_and_credit": "The zero-order formula is due to Meunson and Deesuwan in §VII, Eqs. (193) and (196), PDF p. 17. The common-support interpretation implements the rank-deficient discussion on PDF p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity channel gives equality. When the outputs commute on their common support, their Q is zero by simultaneous diagonalization and trace one.",
+      "clause": "monotonicity",
+      "conclusion": "In Lean, output Q ≤ input Q expresses the first comparison input Q ≥ output Q in Eq. (201). The original conjecture is stored in the affirmative direction.",
+      "definitions": "Both sides use the same trace formula for Q. The right side has the two regularized inputs, and the left side has the channel images of those inputs in the same order.",
+      "dependencies": "The inequalities compare real values of the one Q function. The later qubit certificate verifies an admissible channel and positive definite images, so its refutation applies directly to the universal comparison.",
+      "hypotheses": "The hypotheses for this comparison include regularization before applying N and support inclusion for the resulting outputs. Both are used with the same ε and N.",
+      "nonvacuity": "In the TrureTuring qubit witness the input trace argument is 50401283/7340144 and the output trace argument is 1879639/266240. The strictly larger positive output argument gives a violation by log monotonicity.",
+      "quantifiers": "The first conjunct must hold for every finite dimension, noncommuting density pair, permitted real ε and CPTP CoP channel satisfying the stated support relation.",
+      "scope_and_credit": "The inequality is the first part of the authors’ Conjecture 15. The numerical experiments in §VIII.B are credited to the authors and the exact qubit counterexample to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the images commute, including when both equal one rank-one projector, the trace argument is one and the output Q is zero. Strict inequality is permitted for noncommuting images.",
+      "clause": "output-nonnegativity",
+      "conclusion": "The second conjunct is exactly output Q ≥ 0. The Golden–Thompson inequality on the common support bounds its trace argument below by the trace of the second output, which is one.",
+      "definitions": "The lower bound compares zero with the Q of the output pair. Under common support, the weighted trace defining that Q is computed entirely on this support.",
+      "dependencies": "Cyclicity of trace rewrites the product under the trace, and Golden–Thompson with X=ln A and Y=ln B−ln A gives Tr[B]≤Tr[A exp(Y)].",
+      "hypotheses": "Channel positivity and trace preservation give two positive semidefinite trace-one outputs. The common support lets one take their ordinary logarithms on a space where both are invertible.",
+      "nonvacuity": "For the identity channel and noncommuting input projectors regularized at ε=1/2, the two full-rank images still fail to commute, and the strict Golden–Thompson inequality gives positive Q.",
+      "quantifiers": "The rightmost inequality is required for the same choices of dimension, inputs, ε and channel as the first conjunct, with the same support assumption.",
+      "scope_and_credit": "This is the rightmost comparison in Eq. (201), retained as a separate conjunct. Theorem 14 proves the regularized input analogue, and the later Lean refutation contradicts the first conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42cade4ddd310b760d899a5c53857d36d8ffb6fb9be40a03cec8bf2935d364c8",
+  "repository": "lean4human/L4H-20261209-104428-F1D2-MeunsonDeesuwanCoPRelativeQuantumnessConjecture15",
+  "reviewer_operation": "site-review-KP1ezv-SY_j1Y6Wp_2sY3mxEuGR8HzEGVms-v0zhErQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean jointly express the entire affirmative claim on PDF p. 18 of arXiv:2606.31205v1. Equation (4) gives the two state premises, Eq. (30) supplies a single ε∈(0,1), and Definition 4 requires a same-space CPTP channel that preserves every commuting density pair. The target retains the nonzero input commutator and the ordered inclusion of output supports. Equations (32), (193) and (196) determine the same Q used in both terms. Positivity and comparison of each regularized input to scalar multiples of I imply that the output supports coincide. Spectral logarithms on that common support and the real weighted trace give the source’s rank-deficient reading. Both comparisons of Eq. (201) are present with the printed directions. Meunson and Deesuwan proposed the conjecture and tested representative channels. TrureTuring’s later exact qubit example contradicts its first comparison.",
+  "source_digest": "6835915a6323ee7f4a62c24f9bd385aee2938a601cb9bb2b6c1ae4300e5e3597",
+  "target_id": "proposition"
+}

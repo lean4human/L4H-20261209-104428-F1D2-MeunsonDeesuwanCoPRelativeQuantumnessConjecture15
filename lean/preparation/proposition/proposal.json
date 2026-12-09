@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal H$ be any finite-dimensional complex Hilbert space. Take density operators $\\rho,\\sigma$ on $\\mathcal H$ with $\\rho\\sigma\\ne\\sigma\\rho$, and take any $\\varepsilon\\in(0,1)$. Let $\\mathcal N\\colon\\mathcal B(\\mathcal H)\\to\\mathcal B(\\mathcal H)$ be a commutativity-preserving, completely positive, trace-preserving channel. Suppose",
+      "id": "density-operators-and-dimension",
+      "lean_fragment": "abbrev CoPRelativeQuantumness.Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\nabbrev CoPRelativeQuantumness.Channel (d : ℕ) :=\n  CoPRelativeQuantumness.Mat d →ₗ[ℂ] CoPRelativeQuantumness.Mat d\n\ndef CoPRelativeQuantumness.IsDensity {d : ℕ} (A : CoPRelativeQuantumness.Mat d) : Prop :=\n  A.PosSemidef ∧ Matrix.trace A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal H$ be any finite-dimensional complex Hilbert space. Take density operators $\\rho,\\sigma$ on $\\mathcal H$ with $\\rho\\sigma\\ne\\sigma\\rho$, and take any $\\varepsilon\\in(0,1)$. Let $\\mathcal N\\colon\\mathcal B(\\mathcal H)\\to\\mathcal B(\\mathcal H)$ be a commutativity-preserving, completely positive, trace-preserving channel. Suppose",
+      "id": "input-hypotheses",
+      "lean_fragment": "  ∀ (d : ℕ) (ρ σ : CoPRelativeQuantumness.Mat d) (ε : ℝ)\n    (N : CoPRelativeQuantumness.Channel d),\n    CoPRelativeQuantumness.IsDensity ρ → CoPRelativeQuantumness.IsDensity σ →\n    ρ * σ ≠ σ * ρ → 0 < ε → ε < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_\\varepsilon=(1-\\varepsilon)A+\\frac{\\varepsilon}{d}I,\n\\qquad Q(A\\Vert B)=\\ln\\operatorname{Tr}\\bigl[A\\exp(\\ln B-\\ln A)\\bigr].\n$$",
+      "id": "regularization",
+      "lean_fragment": "noncomputable def CoPRelativeQuantumness.reg {d : ℕ} (ε : ℝ)\n    (A : CoPRelativeQuantumness.Mat d) : CoPRelativeQuantumness.Mat d :=\n  (1 - ε) • A + (ε / d) • 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density operator is positive semidefinite with trace one. Write $d=\\dim\\mathcal H$ and let $\\operatorname{supp}(A)$ denote the range of $A$. Complete positivity means positivity of $\\mathcal N\\otimes\\operatorname{id}_{M_k(\\mathbb C)}$ for every finite ancillary dimension $k$. Trace preservation holds on every matrix. Commutativity preservation means that $\\mathcal N(A)$ and $\\mathcal N(B)$ commute whenever $A$ and $B$ are commuting density operators.",
+      "id": "complete-positivity-and-trace",
+      "lean_fragment": "/-- The channel tensored with the identity on matrices of an ancillary system. -/\nnoncomputable def CoPRelativeQuantumness.amplify {d : ℕ}\n    (N : CoPRelativeQuantumness.Channel d) (k : ℕ) :\n    Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ →ₗ[ℂ]\n      Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ :=\n  let basis := (Matrix.stdBasis ℂ (Fin d) (Fin d)).tensorProduct\n    (Matrix.stdBasis ℂ (Fin k) (Fin k))\n  let coefficients := LinearMap.toMatrix basis basis\n    (TensorProduct.map N (LinearMap.id : CoPRelativeQuantumness.Channel k))\n  let pairs := Equiv.prodProdProdComm (Fin d) (Fin d) (Fin k) (Fin k)\n  let matrixBasis := Matrix.stdBasis ℂ (Fin d × Fin k) (Fin d × Fin k)\n  Matrix.toLin matrixBasis matrixBasis (Matrix.reindex pairs pairs coefficients)\n\n/-- Complete positivity at every finite amplification and trace preservation. -/\ndef CoPRelativeQuantumness.IsCPTP {d : ℕ} (N : CoPRelativeQuantumness.Channel d) : Prop :=\n  (∀ (k : ℕ) (X : Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ),\n    X.PosSemidef → (CoPRelativeQuantumness.amplify N k X).PosSemidef) ∧\n  ∀ A, Matrix.trace (N A) = Matrix.trace A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density operator is positive semidefinite with trace one. Write $d=\\dim\\mathcal H$ and let $\\operatorname{supp}(A)$ denote the range of $A$. Complete positivity means positivity of $\\mathcal N\\otimes\\operatorname{id}_{M_k(\\mathbb C)}$ for every finite ancillary dimension $k$. Trace preservation holds on every matrix. Commutativity preservation means that $\\mathcal N(A)$ and $\\mathcal N(B)$ commute whenever $A$ and $B$ are commuting density operators.",
+      "id": "commutativity-preservation",
+      "lean_fragment": "/-- The channel preserves commutativity of every commuting pair of density matrices. -/\ndef CoPRelativeQuantumness.IsCoP {d : ℕ} (N : CoPRelativeQuantumness.Channel d) : Prop :=\n  ∀ A B, CoPRelativeQuantumness.IsDensity A → CoPRelativeQuantumness.IsDensity B →\n    A * B = B * A → N A * N B = N B * N A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{supp}\\bigl(\\mathcal N(\\rho_\\varepsilon)\\bigr)\n\\subseteq \\operatorname{supp}\\bigl(\\mathcal N(\\sigma_\\varepsilon)\\bigr).",
+      "id": "output-support",
+      "lean_fragment": "/-- The support of a positive semidefinite matrix is its range. -/\ndef CoPRelativeQuantumness.supp {d : ℕ} (A : CoPRelativeQuantumness.Mat d) :\n    Submodule ℂ (Fin d → ℂ) :=\n  LinearMap.range (Matrix.toLin' A)\n\n/-- Conjecture 15 of Meunson and Deesuwan, arXiv:2606.31205v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ σ : CoPRelativeQuantumness.Mat d) (ε : ℝ)\n    (N : CoPRelativeQuantumness.Channel d),\n    CoPRelativeQuantumness.IsDensity ρ → CoPRelativeQuantumness.IsDensity σ →\n    ρ * σ ≠ σ * ρ → 0 < ε → ε < 1 →\n    CoPRelativeQuantumness.IsCPTP N → CoPRelativeQuantumness.IsCoP N →\n    CoPRelativeQuantumness.supp (N (CoPRelativeQuantumness.reg ε ρ)) ≤\n      CoPRelativeQuantumness.supp (N (CoPRelativeQuantumness.reg ε σ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_\\varepsilon=(1-\\varepsilon)A+\\frac{\\varepsilon}{d}I,\n\\qquad Q(A\\Vert B)=\\ln\\operatorname{Tr}\\bigl[A\\exp(\\ln B-\\ln A)\\bigr].\n$$\n\nHere $Q=-S_0^Q$ for the regularized inputs, and the same trace formula is applied to the channel outputs. The matrix logarithms act on the support for singular outputs. The two regularized inputs are positive definite, so their images under a positive linear map have the same support. The Lean matrix logarithm agrees on that support and is extended by zero on the common kernel.",
+      "id": "zero-order-relative-quantumness",
+      "lean_fragment": "/-- The negative of the regularized Cu-Q functional at order zero. -/\nnoncomputable def CoPRelativeQuantumness.Q {d : ℕ}\n    (A B : CoPRelativeQuantumness.Mat d) : ℝ :=\n  -(1 / ((0 : ℝ) - 1) * Real.log (Matrix.trace\n    (A * NormedSpace.exp (((0 : ℝ) - 1) • (CFC.log A - CFC.log B)))).re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q(\\rho_\\varepsilon\\Vert\\sigma_\\varepsilon)\n\\;\\ge\\;Q\\bigl(\\mathcal N(\\rho_\\varepsilon)\\Vert\\mathcal N(\\sigma_\\varepsilon)\\bigr)",
+      "id": "monotonicity",
+      "lean_fragment": "    CoPRelativeQuantumness.Q (N (CoPRelativeQuantumness.reg ε ρ))\n        (N (CoPRelativeQuantumness.reg ε σ)) ≤\n      CoPRelativeQuantumness.Q (CoPRelativeQuantumness.reg ε ρ)\n        (CoPRelativeQuantumness.reg ε σ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\;\\ge\\;Q\\bigl(\\mathcal N(\\rho_\\varepsilon)\\Vert\\mathcal N(\\sigma_\\varepsilon)\\bigr)\n\\;\\ge\\;0.",
+      "id": "output-nonnegativity",
+      "lean_fragment": "        (CoPRelativeQuantumness.reg ε σ) ∧\n    0 ≤ CoPRelativeQuantumness.Q (N (CoPRelativeQuantumness.reg ε ρ))\n      (N (CoPRelativeQuantumness.reg ε σ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a3e658947db5761ddcae64ff5cf9adb4b9e52ec3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the whole chain in Eq. (201), with every finite dimension and ancillary dimension, the output support premise, and the zero-order trace formula.",
+      "credit": "Atirat Meunson and Tanapat Deesuwan posed Conjecture 15 and presented numerical tests in arXiv:2606.31205v1. TrureTuring supplied a later exact refutation using a commutativity-preserving qubit channel.",
+      "motivation": "The conjecture asks whether a channel that preserves commuting pairs can increase the zero-order measure of noncommutativity of a regularized pair, including when the output states have a proper support.",
+      "statement": "Let $\\mathcal H$ be any finite-dimensional complex Hilbert space. Take density operators $\\rho,\\sigma$ on $\\mathcal H$ with $\\rho\\sigma\\ne\\sigma\\rho$, and take any $\\varepsilon\\in(0,1)$. Let $\\mathcal N\\colon\\mathcal B(\\mathcal H)\\to\\mathcal B(\\mathcal H)$ be a commutativity-preserving, completely positive, trace-preserving channel. Suppose\n$$\n\\operatorname{supp}\\bigl(\\mathcal N(\\rho_\\varepsilon)\\bigr)\n\\subseteq \\operatorname{supp}\\bigl(\\mathcal N(\\sigma_\\varepsilon)\\bigr).\n$$\nDoes the following chain of inequalities hold for every such choice?\n\n$$\nQ(\\rho_\\varepsilon\\Vert\\sigma_\\varepsilon)\n\\;\\ge\\;Q\\bigl(\\mathcal N(\\rho_\\varepsilon)\\Vert\\mathcal N(\\sigma_\\varepsilon)\\bigr)\n\\;\\ge\\;0.\n$$",
+      "title": "Meunson–Deesuwan Conjecture 15 on quantum data processing for relative quantumness under commutativity-preserving channels"
+    },
+    "zh": {
+      "contribution": "Lean 目标逐项表示式（201）的不等式链，保留所有有限维数和辅助维数、输出支撑条件及零阶迹公式。",
+      "credit": "Atirat Meunson 与 Tanapat Deesuwan 在 arXiv:2606.31205v1 提出猜想 15 并报告数值实验。TrureTuring 后来用一个保可交换的量子比特信道给出精确反例。",
+      "motivation": "猜想问保持可交换性的量子信道能否增大正则化态对的零阶相对量子性，且允许输出在真子空间上有支撑。",
+      "statement": "设 $\\mathcal H$ 为任意有限维复希尔伯特空间。取其上的密度算符 $\\rho,\\sigma$，满足 $\\rho\\sigma\\ne\\sigma\\rho$，并任取 $\\varepsilon\\in(0,1)$。设 $\\mathcal N\\colon\\mathcal B(\\mathcal H)\\to\\mathcal B(\\mathcal H)$ 为保持对易性的完全正保迹量子信道。若\n$$\n\\operatorname{supp}\\bigl(\\mathcal N(\\rho_\\varepsilon)\\bigr)\n\\subseteq \\operatorname{supp}\\bigl(\\mathcal N(\\sigma_\\varepsilon)\\bigr),\n$$\n则以下两个不等式是否对每种这样的选择都成立？\n\n$$\nQ(\\rho_\\varepsilon\\Vert\\sigma_\\varepsilon)\n\\;\\ge\\;Q\\bigl(\\mathcal N(\\rho_\\varepsilon)\\Vert\\mathcal N(\\sigma_\\varepsilon)\\bigr)\n\\;\\ge\\;0.\n$$",
+      "title": "Meunson–Deesuwan 猜想 15：保持对易性的信道下相对量子性的量子数据处理不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-104428-F1D2-MeunsonDeesuwanCoPRelativeQuantumnessConjecture15",
+  "review_scope": {
+    "boundary_cases": "Dimensions zero and one give vacuous implications. Singular outputs share a support because the inputs are positive definite and N is positive. The logarithm comparison on that support is independent of its extension through the common kernel.",
+    "correspondence": {
+      "conclusion": "The first conjunct bounds output Q above by input Q. The second conjunct bounds that same output Q below by zero, matching both comparisons in Eq. (201).",
+      "correspondence": "Orthonormal coordinates identify B(H) with square complex matrices. The definitions of Q, amplification and support then match the source formula, tensor amplification and support comparison.",
+      "definitions": "Equation (4) defines density operators, Eq. (30) defines regularization, and Eqs. (32), (193) and (196) determine Q. Definition 4 specifies which CPTP channels preserve commuting pairs.",
+      "hypotheses": "The target has two density premises, a nonzero commutator, one common 0<ε<1, a same-space CPTP CoP channel and the output support inclusion in the source direction.",
+      "reviewer": "site-review-KP1ezv-SY_j1Y6Wp_2sY3mxEuGR8HzEGVms-v0zhErQ",
+      "scope": "The source review covers Conjecture 15 in full. The arbitrary-CPTP question for the positive-order Cu-Q relative Rényi functional is a separate problem in the abstract, §I and §VIII.C.",
+      "source_statement": "Conjecture 15, Eq. (201), is in §VIII.A, PDF p. 18 of arXiv:2606.31205v1. Definition 4 and the preceding support paragraph specify its channel and domain."
+    },
+    "dependencies": "The source comparison uses matrix positivity, the tensor product map, the spectral logarithm, the matrix exponential and the output range. The separately reviewed proof imports the pinned TrureTuring counterexample.",
+    "domains": "Finite-dimensional complex Hilbert spaces are represented in orthonormal bases by Fin d matrices. The regularization uses any real ε strictly between zero and one and applies a complex-linear endomorphism.",
+    "nonvacuity": "Two noncommuting qubit projectors, ε=1/2 and the identity channel satisfy all hypotheses. The later four-Kraus witness also satisfies them and fails the monotonicity inequality.",
+    "preparer": "site-publication-a3e658947db5761ddcae64ff5cf9adb4b9e52ec3",
+    "reviewer": "site-review-KP1ezv-SY_j1Y6Wp_2sY3mxEuGR8HzEGVms-v0zhErQ",
+    "source_sha256": "6835915a6323ee7f4a62c24f9bd385aee2938a601cb9bb2b6c1ae4300e5e3597",
+    "target_digest": "ded6e16c51b1c2682ad04d4e466027fbe2343e11297e2b79ed222289f2d4b57a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Atirat Meunson",
+      "Tanapat Deesuwan"
+    ],
+    "locator": "§VIII.A, Conjecture 15, Eq. (201), PDF p. 18. Definition 4 and the paragraph preceding the conjecture specify the channel and output support condition. PDF 第 18 页第 VIII.A 节猜想 15，式（201）。同页定义 4 给出信道条件，猜想前一段说明输出支撑条件。",
+    "path": "README.md",
+    "prior_credit": "Atirat Meunson and Tanapat Deesuwan posed Conjecture 15 and reported numerical tests in §VIII.B. TrureTuring (The Omega Institute) refuted the conjecture with a qubit channel that strictly increases relative quantumness.",
+    "revision": "a3e658947db5761ddcae64ff5cf9adb4b9e52ec3",
+    "sha256": "6835915a6323ee7f4a62c24f9bd385aee2938a601cb9bb2b6c1ae4300e5e3597"
+  },
+  "source_digest": "6835915a6323ee7f4a62c24f9bd385aee2938a601cb9bb2b6c1ae4300e5e3597",
+  "sources": {
+    "README.md": {
+      "sha256": "6835915a6323ee7f4a62c24f9bd385aee2938a601cb9bb2b6c1ae4300e5e3597"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic\nimport Mathlib.LinearAlgebra.TensorProduct.Matrix\n\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\nabbrev CoPRelativeQuantumness.Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\nabbrev CoPRelativeQuantumness.Channel (d : ℕ) :=\n  CoPRelativeQuantumness.Mat d →ₗ[ℂ] CoPRelativeQuantumness.Mat d\n\ndef CoPRelativeQuantumness.IsDensity {d : ℕ} (A : CoPRelativeQuantumness.Mat d) : Prop :=\n  A.PosSemidef ∧ Matrix.trace A = 1\n\nnoncomputable def CoPRelativeQuantumness.reg {d : ℕ} (ε : ℝ)\n    (A : CoPRelativeQuantumness.Mat d) : CoPRelativeQuantumness.Mat d :=\n  (1 - ε) • A + (ε / d) • 1\n\n/-- The negative of the regularized Cu-Q functional at order zero. -/\nnoncomputable def CoPRelativeQuantumness.Q {d : ℕ}\n    (A B : CoPRelativeQuantumness.Mat d) : ℝ :=\n  -(1 / ((0 : ℝ) - 1) * Real.log (Matrix.trace\n    (A * NormedSpace.exp (((0 : ℝ) - 1) • (CFC.log A - CFC.log B)))).re)\n\n/-- The channel tensored with the identity on matrices of an ancillary system. -/\nnoncomputable def CoPRelativeQuantumness.amplify {d : ℕ}\n    (N : CoPRelativeQuantumness.Channel d) (k : ℕ) :\n    Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ →ₗ[ℂ]\n      Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ :=\n  let basis := (Matrix.stdBasis ℂ (Fin d) (Fin d)).tensorProduct\n    (Matrix.stdBasis ℂ (Fin k) (Fin k))\n  let coefficients := LinearMap.toMatrix basis basis\n    (TensorProduct.map N (LinearMap.id : CoPRelativeQuantumness.Channel k))\n  let pairs := Equiv.prodProdProdComm (Fin d) (Fin d) (Fin k) (Fin k)\n  let matrixBasis := Matrix.stdBasis ℂ (Fin d × Fin k) (Fin d × Fin k)\n  Matrix.toLin matrixBasis matrixBasis (Matrix.reindex pairs pairs coefficients)\n\n/-- Complete positivity at every finite amplification and trace preservation. -/\ndef CoPRelativeQuantumness.IsCPTP {d : ℕ} (N : CoPRelativeQuantumness.Channel d) : Prop :=\n  (∀ (k : ℕ) (X : Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ),\n    X.PosSemidef → (CoPRelativeQuantumness.amplify N k X).PosSemidef) ∧\n  ∀ A, Matrix.trace (N A) = Matrix.trace A\n\n/-- The channel preserves commutativity of every commuting pair of density matrices. -/\ndef CoPRelativeQuantumness.IsCoP {d : ℕ} (N : CoPRelativeQuantumness.Channel d) : Prop :=\n  ∀ A B, CoPRelativeQuantumness.IsDensity A → CoPRelativeQuantumness.IsDensity B →\n    A * B = B * A → N A * N B = N B * N A\n\n/-- The support of a positive semidefinite matrix is its range. -/\ndef CoPRelativeQuantumness.supp {d : ℕ} (A : CoPRelativeQuantumness.Mat d) :\n    Submodule ℂ (Fin d → ℂ) :=\n  LinearMap.range (Matrix.toLin' A)\n\n/-- Conjecture 15 of Meunson and Deesuwan, arXiv:2606.31205v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ σ : CoPRelativeQuantumness.Mat d) (ε : ℝ)\n    (N : CoPRelativeQuantumness.Channel d),\n    CoPRelativeQuantumness.IsDensity ρ → CoPRelativeQuantumness.IsDensity σ →\n    ρ * σ ≠ σ * ρ → 0 < ε → ε < 1 →\n    CoPRelativeQuantumness.IsCPTP N → CoPRelativeQuantumness.IsCoP N →\n    CoPRelativeQuantumness.supp (N (CoPRelativeQuantumness.reg ε ρ)) ≤\n      CoPRelativeQuantumness.supp (N (CoPRelativeQuantumness.reg ε σ)) →\n    CoPRelativeQuantumness.Q (N (CoPRelativeQuantumness.reg ε ρ))\n        (N (CoPRelativeQuantumness.reg ε σ)) ≤\n      CoPRelativeQuantumness.Q (CoPRelativeQuantumness.reg ε ρ)\n        (CoPRelativeQuantumness.reg ε σ) ∧\n    0 ≤ CoPRelativeQuantumness.Q (N (CoPRelativeQuantumness.reg ε ρ))\n      (N (CoPRelativeQuantumness.reg ε σ))\n",
+    "state": "preparing",
+    "target_digest": "ded6e16c51b1c2682ad04d4e466027fbe2343e11297e2b79ed222289f2d4b57a"
+  },
+  "target_id": "proposition"
+}
